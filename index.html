@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>室蘭市 歴史年表 - TimelineJS</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link title="timeline-styles" rel="stylesheet" href="https://cdn.knightlab.com/libs/timeline3/latest/css/timeline.css">
+    
+    <style>
+        /* 年表全体を囲むコンテナのスタイル設定 */
+        #timeline-embed {
+            width: 100%;
+            height: 600px; /* 年表の高さは必須です */
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="bg-primary text-white p-3 text-center">
+        <h1 class="display-6">室蘭市 歴史年表</h1>
+        <p>TimelineJSとBootstrapで作成したインタラクティブな年表</p>
+    </header>
+
+    <div class="container-fluid">
+        <div id="timeline-embed"></div>
+    </div>
+
+    <script src="https://cdn.knightlab.com/libs/timeline3/latest/js/timeline.js"></script>
+
+    <script>
+        // 4. TimelineJSに渡す年表データ（JSON形式）
+        const timeline_data = {
+            "title": {
+                "media": {
+                    // --- 💡 この行のURLを修正しました 💡 ---
+                    "url": "gazo/室蘭市役所.jpg", 
+                    // ------------------------------------
+                    "caption": "室蘭市役所",
+                    "credit": "Public Domain"
+                },
+                "text": {
+                    "headline": "室蘭市のあゆみ（詳細版）",
+                    "text": "<p>北海道有数の工業都市、室蘭市の主な出来事を紹介します。明治から戦後、高度経済成長期にかけての出来事を含みます。</p>"
+                }
+            },
+            "events": [
+                {
+                    "media": {
+                        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Mokosho.jpg/200px-Mokosho.jpg",
+                        "caption": "幕府が設置した元陣屋の様子 (イメージ)",
+                        "credit": ""
+                    },
+                    "start_date": { "year": "1856" },
+                    "text": {
+                        "headline": "元陣屋の設置",
+                        "text": "江戸幕府が警備のため、室蘭に**元陣屋**を設置。これが近代室蘭の基礎となります。"
+                    },
+                    "group": "開拓期"
+                },
+                {
+                    "start_date": { "year": "1892" },
+                    "text": {
+                        "headline": "北海道炭礦鉄道開通",
+                        "text": "室蘭〜岩見沢間に鉄道が開通し、石炭積み出し港として発展の基盤が築かれます。"
+                    },
+                    "group": "産業"
+                },
+                {
+                    "start_date": { "year": "1894", "month": "1" },
+                    "text": {
+                        "headline": "特別輸出港に指定",
+                        "text": "室蘭港が**特別輸出港**に指定され、石炭などの輸出が可能となり、港湾都市として大きく発展するきっかけとなりました。（明治27年）"
+                    },
+                    "group": "産業・港"
+                },
+                {
+                    "start_date": { "year": "1918" },
+                    "text": {
+                        "headline": "市制施行",
+                        "text": "**室蘭区が市制を施行**し、室蘭市が誕生しました。（大正7年）"
+                    },
+                    "group": "行政"
+                },
+                {
+                    "start_date": { "year": "1945" },
+                    "text": {
+                        "headline": "太平洋戦争終了",
+                        "text": "第二次世界大戦が終結。室蘭は戦災を経験し、戦後の復興へと向かいます。（昭和20年）"
+                    },
+                    "group": "戦後"
+                },
+                {
+                    "start_date": { "year": "1945" },
+                    "end_date": { "year": "1948" },
+                    "text": {
+                        "headline": "食糧難の時期",
+                        "text": "終戦直後の数年間は、全国的に食糧不足が深刻な問題となっていました。（昭和20〜23年）"
+                    },
+                    "group": "社会"
+                },
+                {
+                    "start_date": { "year": "1947" },
+                    "text": {
+                        "headline": "第一回むろらん港祭り",
+                        "text": "戦後の復興を願い、**第1回むろらん港まつり**が開催されました。現在まで続く市民の大きなイベントです。（昭和22年）"
+                    },
+                    "group": "文化"
+                },
+                {
+                    "start_date": { "year": "1950" },
+                    "end_date": { "year": "1953" },
+                    "text": {
+                        "headline": "朝鮮戦争",
+                        "text": "この戦争による特需が、室蘭を含む日本の重工業に大きな影響を与え、その後の経済発展を促しました。（昭和25〜28年）"
+                    },
+                    "group": "社会・産業"
+                },
+                {
+                    "start_date": { "year": "1955" },
+                    "end_date": { "year": "1973" },
+                    "text": {
+                        "headline": "高度経済成長期",
+                        "text": "この期間、室蘭市の重工業は大きく発展し、鉄鋼生産と人口増加がピークを迎えます。"
+                    },
+                    "group": "産業"
+                },
+                {
+                    "start_date": { "year": "1959" },
+                    "text": {
+                        "headline": "石炭積み出しピーク",
+                        "text": "室蘭港の石炭積み出し量が**過去最高の501.4万トン**を記録しました。エネルギー源が石炭から石油へと移行する前のピークです。（昭和34年）"
+                    },
+                    "group": "産業・港"
+                },
+                {
+                    "start_date": { "year": "1965" },
+                    "text": {
+                        "headline": "人口のピーク",
+                        "text": "鉄鋼業を中心とする重工業の発展により、室蘭市の人口が**約18万3千人**と過去最大となります。"
+                    },
+                    "group": "産業"
+                },
+                {
+                    "start_date": { "year": "1971" },
+                    "text": {
+                        "headline": "白鳥台ニュータウン竣工",
+                        "text": "大規模な住宅地である**白鳥台ニュータウンの工事が竣工**し、人口増加に対応しました。（昭和46年）"
+                    },
+                    "group": "社会"
+                },
+                {
+                    "start_date": { "year": "1975" },
+                    "text": {
+                        "headline": "牧羊館道場設立",
+                        "text": "地域の武道振興の拠点となる**牧羊館道場が設立**されました。（昭和50年）"
+                    },
+                    "group": "文化"
+                },
+                {
+                    "start_date": { "year": "1976" },
+                    "text": {
+                        "headline": "石炭積み出しの役割終焉",
+                        "text": "エネルギー革命により、室蘭港が**石炭積み出し港としての役割を終え**ました。（昭和51年）"
+                    },
+                    "group": "産業・港"
+                },
+                {
+                    "start_date": { "year": "2018" },
+                    "text": {
+                        "headline": "市制施行100周年",
+                        "text": "市制施行から100周年を迎えました。"
+                    },
+                    "group": "行政"
+                }
+            ]
+        };
+
+        // 5. TimelineJSを初期化
+        window.onload = function() {
+            const timeline = new TL.Timeline('timeline-embed', timeline_data);
+        }
+    </script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
